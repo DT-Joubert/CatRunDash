@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat Run Dash</title>
+<meta name="claude:search" content="Cat Run Dash is a one-button rhythm platformer in the style of Geometry Dash, starring a galloping, pouncing cat. Tap, click or press Space to jump over cucumbers, hop along boxes and bounce off yarn balls in time with an original synth soundtrack. It has three levels, a level creator with shareable level codes, dogs that run at the player, five cat coats, collectable fish and a practice mode, drawn as bright cartoon rooftops, a harbour and a moonlit alley.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3b1740;--paper:#fff6e6;--hot:#ff4d6d;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#ff9a76;color:var(--ink);font:500 16px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2{font-family:"Lilita One",Fredoka,Impact,sans-serif;font-weight:400;line-height:1;margin:0;color:var(--paper);paint-order:stroke fill;-webkit-text-stroke:10px var(--ink);text-align:center}
+h1{font-size:clamp(40px,10vmin,76px);text-shadow:0 6px 0 var(--ink)}
+h2{font-size:clamp(32px,7vmin,52px)}
+.screen{position:fixed;inset:0;overflow-y:auto;pointer-events:none;padding:clamp(12px,4vh,44px) 16px 16px;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px)}
+.screen>*{pointer-events:auto;flex:none}
+#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(720px,100%)}
+#levels button{background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 6px 0 var(--ink);display:grid;gap:2px}
+#levels button:active,.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+#levels b{font:400 22px/1.1 "Lilita One",Fredoka,sans-serif}
+.bar{height:12px;border-radius:9px;border:2px solid var(--ink);background:#fff;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--hot)}
+#options{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px}
+#coats{display:flex;gap:8px}
+#coats button{width:60px;height:52px;padding:0;border-radius:14px;background:#fff6e699;border:3px solid transparent}
+#coats button[aria-pressed=true]{background:var(--paper);border-color:var(--ink)}
+#coats canvas{width:54px;height:46px;display:block}
+label{display:flex;align-items:center;gap:10px;min-height:44px;background:var(--paper);border-radius:14px;padding:0 14px;cursor:pointer;font-weight:600}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);margin:0}
+.hint{margin:0;font-weight:600;background:var(--ink);color:var(--paper);border-radius:12px;padding:6px 14px;text-align:center}
+.big{background:var(--sun);border:4px solid var(--ink);border-radius:18px;padding:10px 24px;min-height:52px;font:400 22px/1 "Lilita One",Fredoka,sans-serif;box-shadow:0 6px 0 var(--ink)}
+.big.quiet{background:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#hud{position:fixed;inset:0 0 auto 0;padding:12px;display:flex;align-items:center;gap:10px;pointer-events:none}
+#hud .bar{flex:1;max-width:520px;margin:0 auto;height:16px;border-width:3px}
+#pct{font-weight:600;min-width:3.4em;text-align:center;background:var(--paper);border-radius:10px;padding:4px 6px}
+.icon{pointer-events:auto;width:44px;height:44px;border-radius:14px;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;padding:0;flex:none}
+.icon svg{width:22px;height:22px;fill:var(--ink)}
+#mute{position:fixed;right:12px;top:12px;z-index:3}
+#hud{padding-right:66px}
+.over{justify-content:center;background:#3b174066}
+.over p{margin:0;background:var(--paper);border-radius:14px;padding:10px 18px;font-size:18px;text-align:center}
+@media(max-width:560px){#levels{grid-template-columns:minmax(0,1fr);gap:12px}#levels button{padding:8px 14px;grid-template-columns:1fr auto;align-items:center}#levels .bar{grid-column:1/-1;margin-top:2px}h1{font-size:40px;padding-top:44px}}
+@media(max-width:560px) and (min-height:640px){#menu .hint{margin-top:auto}}
+@media(max-height:480px){h1{font-size:36px}.screen{gap:8px;padding-top:8px}#levels button{padding:6px 12px}}
+.small{background:var(--paper);border:3px solid var(--ink);border-radius:13px;min-height:44px;padding:4px 14px;font-weight:600}
+.small.go{background:var(--sun)}.small:disabled{opacity:.45;cursor:default}
+input[type=text],textarea,select{font:inherit;font-size:16px;color:inherit;background:#fff;border:3px solid var(--ink);border-radius:12px;min-height:44px;padding:8px 12px;width:100%;user-select:text;-webkit-user-select:text}
+input[type=range]{accent-color:var(--hot);width:100%;height:28px;margin:0}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);padding:14px;width:min(620px,100%)}
+#my-list{list-style:none;margin:0;display:grid;gap:12px}
+#my-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#my-list li>div{flex:1 1 180px;display:grid}#my-list b{font:400 21px/1.15 "Lilita One",Fredoka,sans-serif;overflow-wrap:anywhere}
+.paste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.paste p{grid-column:1/-1;margin:0}
+#editor{position:fixed;inset:0;pointer-events:none}
+#editor>*{pointer-events:auto}
+#ed-top{position:absolute;top:12px;left:12px;right:66px;display:flex;flex-wrap:wrap;gap:8px}
+#ed-top i{flex-basis:100%}
+#verdict{margin:0;background:var(--ink);color:var(--paper);border-radius:12px;padding:6px 14px;font-weight:600;pointer-events:none}
+#verdict.bad{background:#b3153a;color:#fff}
+#dock{position:absolute;inset:auto 0 0 0;background:var(--ink);padding:4px 12px 12px}
+#pieces{scrollbar-width:thin;scrollbar-color:#b58fb8 transparent;display:flex;gap:8px;overflow-x:auto;padding:4px}
+#pieces button{flex:none;width:88px;background:var(--paper);border:3px solid transparent;border-radius:13px;padding:3px;display:grid;justify-items:center;font-size:13px;line-height:1.2;font-weight:600;touch-action:pan-x}
+#pieces button[aria-pressed=true]{background:var(--sun);border-color:#fff}
+#pieces canvas{width:76px;height:48px;border-radius:8px;display:block}
+@media(min-width:1500px){#pieces{justify-content:center}}
+#settings{position:absolute;top:66px;left:12px;right:12px;max-height:calc(100% - 78px);overflow-y:auto;width:auto;max-width:460px;display:grid;gap:10px;z-index:2}
+#settings label{display:grid;gap:2px;padding:0;background:none;cursor:auto}#settings p{margin:0}
+@media(max-width:420px){#ed-top .small{padding:4px 6px;font-size:14px}#ed-top{gap:5px;right:60px}}
+@media(max-height:480px){#pieces canvas{width:57px;height:36px}#pieces button{width:84px}#dock{padding-bottom:4px}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Game: tap, click or press Space to jump"></canvas>
+
+<div id="hud" hidden>
+  <button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div class="bar"><i id="fill" style="width:0"></i></div>
+  <span id="pct">0%</span>
+</div>
+
+<main class="screen" id="menu">
+  <h1>Cat Run Dash</h1>
+  <div id="levels"></div>
+  <div id="options">
+    <div id="coats" role="group" aria-label="Choose your cat"></div>
+    <label><input type="checkbox" id="practice"> Practice with checkpoints</label>
+    <button class="small go" id="open-mine">Level creator</button>
+  </div>
+  <p class="hint">Tap anywhere, click or press Space to jump. Hold to keep jumping.</p>
+</main>
+
+<div class="screen over" id="paused" hidden>
+  <h2>Cat nap</h2>
+  <div class="row"><button class="big" id="resume">Keep running</button><button class="big quiet" id="quit">Back to levels</button></div>
+</div>
+
+<div class="screen over" id="won" hidden>
+  <h2>Level complete!</h2>
+  <p id="result"></p>
+  <div class="row"><button class="big" id="next">Next level</button><button class="big quiet" id="again">Play again</button><button class="big quiet" id="home">Back to levels</button></div>
+</div>
+
+<div class="screen" id="mine" hidden>
+  <h2>My levels</h2>
+  <div class="row"><button class="big" id="new-level">New level</button><button class="big quiet" id="mine-back">Back</button></div>
+  <ul class="card" id="my-list"></ul>
+  <div class="card paste">
+    <input type="text" id="code-in" placeholder="Paste a level code" aria-label="Level code"><button class="small" id="add-code">Add level</button>
+    <p id="code-note" role="status"></p>
+  </div>
+</div>
+
+<div id="editor" hidden>
+  <div id="ed-top">
+    <button class="small" id="ed-back">Done</button><button class="small" id="undo">Undo</button><button class="small" id="redo">Redo</button><button class="small" id="ed-settings">Settings</button><button class="small go" id="test">Test</button>
+    <i></i><p id="verdict" role="status"></p>
+  </div>
+  <div id="settings" class="card" hidden>
+    <label>Name <input type="text" id="set-name" maxlength="24"></label>
+    <label>Song <select id="set-song"><option value="0">Sunny rooftops</option><option value="1">Fish harbour</option><option value="2">Moonlit alley</option></select></label>
+    <label>Scenery <select id="set-scene"><option value="0">Sunny rooftops</option><option value="1">Fish harbour</option><option value="2">Moonlit alley</option></select></label>
+    <label><span>Speed: <span id="bpm-now"></span> beats a minute</span><input type="range" id="set-bpm" min="90" max="170"></label>
+    <textarea id="code-out" rows="3" readonly hidden aria-label="Level code to copy"></textarea>
+    <p id="copy-note" role="status"></p>
+    <div class="row"><button class="small" id="listen">Hear song</button><button class="small" id="copy">Copy level code</button><button class="small go" id="set-done">Close</button></div>
+  </div>
+  <div id="dock">
+    <input type="range" id="scroll" min="0" step="0.05" aria-label="Move along the level">
+    <div id="pieces" role="group" aria-label="Pieces: choose one, then tap a beat"></div>
+  </div>
+</div>
+
+<button class="icon" id="mute" aria-label="Mute sound"></button>
+
+<script src="core.js"></script>
+<script src="music.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
