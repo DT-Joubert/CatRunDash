@@ -1,0 +1,11 @@
+{
+  "name": "cat-run-dash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A one-button rhythm platformer starring a cat",
+  "scripts": {
+    "serve": "python -m http.server 8124 --bind 127.0.0.1",
+    "test": "node test.js",
+    "deploy": "node test.js && firebase deploy --only hosting"
+  }
+}
