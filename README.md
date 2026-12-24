@@ -4,7 +4,7 @@ A one-button rhythm platformer starring a cat. Play it at https://cat-run-dash.w
 
 Tap, click or press Space to jump. Hold to keep jumping. P pauses and M mutes.
 
-It has three levels, original music made in the browser, a practice mode, and a level creator with shareable level codes.
+It has eight levels, original music made in the browser, a practice mode, and a grid level creator with diggable ground, ramps and shareable level codes.
 
 ## Run it yourself
 

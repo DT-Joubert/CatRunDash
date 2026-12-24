@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cat Run Dash</title>
-<meta name="claude:search" content="Cat Run Dash is a one-button rhythm platformer in the style of Geometry Dash, starring a galloping, pouncing cat. Tap, click or press Space to jump over cucumbers, hop along boxes and bounce off yarn balls in time with an original synth soundtrack. It has three levels, a level creator with shareable level codes, dogs that run at the player, five cat coats, collectable fish and a practice mode, drawn as bright cartoon rooftops, a harbour and a moonlit alley.">
+<meta name="claude:search" content="Cat Run Dash is a one-button rhythm platformer in the style of Geometry Dash, starring a galloping, pouncing cat. Tap, click or press Space to jump over cucumbers, hop along boxes and bounce off yarn balls in time with an original synth soundtrack. It has eight levels, a grid level creator with shareable level codes, dogs that run at the player, five cat coats, collectable fish and a practice mode, drawn as bright cartoon rooftops, a harbour, gardens, snow and space.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lilita+One&display=swap">
 <style>
@@ -20,10 +20,10 @@ h1{font-size:clamp(40px,10vmin,76px);text-shadow:0 6px 0 var(--ink)}
 h2{font-size:clamp(32px,7vmin,52px)}
 .screen{position:fixed;inset:0;overflow-y:auto;pointer-events:none;padding:clamp(12px,4vh,44px) 16px 16px;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px)}
 .screen>*{pointer-events:auto;flex:none}
-#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(720px,100%)}
+#levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(900px,100%)}
 #levels button{background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 6px 0 var(--ink);display:grid;gap:2px}
 #levels button:active,.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
-#levels b{font:400 22px/1.1 "Lilita One",Fredoka,sans-serif}
+#levels b{font:400 20px/1.1 "Lilita One",Fredoka,sans-serif}
 .bar{height:12px;border-radius:9px;border:2px solid var(--ink);background:#fff;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--hot)}
 #options{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px}
@@ -46,7 +46,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);margin:0}
 #hud{padding-right:66px}
 .over{justify-content:center;background:#3b174066}
 .over p{margin:0;background:var(--paper);border-radius:14px;padding:10px 18px;font-size:18px;text-align:center}
-@media(max-width:560px){#levels{grid-template-columns:minmax(0,1fr);gap:12px}#levels button{padding:8px 14px;grid-template-columns:1fr auto;align-items:center}#levels .bar{grid-column:1/-1;margin-top:2px}h1{font-size:40px;padding-top:44px}}
+@media(max-width:700px){#levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#levels button{padding:7px 11px;gap:0}#levels b{font-size:18px}#levels span{font-size:14px}h1{font-size:40px;padding-top:44px}}
 @media(max-width:560px) and (min-height:640px){#menu .hint{margin-top:auto}}
 @media(max-height:480px){h1{font-size:36px}.screen{gap:8px;padding-top:8px}#levels button{padding:6px 12px}}
 .small{background:var(--paper);border:3px solid var(--ink);border-radius:13px;min-height:44px;padding:4px 14px;font-weight:600}
@@ -60,19 +60,18 @@ input[type=range]{accent-color:var(--hot);width:100%;height:28px;margin:0}
 #editor{position:fixed;inset:0;pointer-events:none}
 #editor>*{pointer-events:auto}
 #ed-top{position:absolute;top:12px;left:12px;right:66px;display:flex;flex-wrap:wrap;gap:8px}
-#ed-top i{flex-basis:100%}
-#verdict{margin:0;background:var(--ink);color:var(--paper);border-radius:12px;padding:6px 14px;font-weight:600;pointer-events:none}
+#verdict{margin:0;align-self:center;background:var(--ink);color:var(--paper);border-radius:12px;padding:6px 14px;font-weight:600;pointer-events:none}
 #verdict.bad{background:#b3153a;color:#fff}
 #dock{position:absolute;inset:auto 0 0 0;background:var(--ink);padding:4px 12px 12px}
-#pieces{scrollbar-width:thin;scrollbar-color:#b58fb8 transparent;display:flex;gap:8px;overflow-x:auto;padding:4px}
-#pieces button{flex:none;width:88px;background:var(--paper);border:3px solid transparent;border-radius:13px;padding:3px;display:grid;justify-items:center;font-size:13px;line-height:1.2;font-weight:600;touch-action:pan-x}
+#pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#pieces button{width:80px;background:var(--paper);border:3px solid transparent;border-radius:13px;padding:2px;display:grid;justify-items:center;font-size:13px;line-height:1.25;font-weight:600}
 #pieces button[aria-pressed=true]{background:var(--sun);border-color:#fff}
-#pieces canvas{width:76px;height:48px;border-radius:8px;display:block}
-@media(min-width:1500px){#pieces{justify-content:center}}
+#pieces canvas{width:52px;height:46px;display:block}
+@media(max-width:560px){#dock{padding:4px 8px 10px}#pieces{gap:5px}#pieces button{width:calc(20% - 4px)}#pieces canvas{height:40px;width:45px}}
 #settings{position:absolute;top:66px;left:12px;right:12px;max-height:calc(100% - 78px);overflow-y:auto;width:auto;max-width:460px;display:grid;gap:10px;z-index:2}
 #settings label{display:grid;gap:2px;padding:0;background:none;cursor:auto}#settings p{margin:0}
 @media(max-width:420px){#ed-top .small{padding:4px 6px;font-size:14px}#ed-top{gap:5px;right:60px}}
-@media(max-height:480px){#pieces canvas{width:57px;height:36px}#pieces button{width:84px}#dock{padding-bottom:4px}}
+@media(max-height:480px){#pieces{flex-wrap:nowrap}#pieces button{width:70px;flex:0 1 auto}#pieces canvas{width:34px;height:30px}#dock{padding-bottom:4px}}
 </style>
 </head>
 <body>
@@ -118,21 +117,23 @@ input[type=range]{accent-color:var(--hot);width:100%;height:28px;margin:0}
 
 <div id="editor" hidden>
   <div id="ed-top">
-    <button class="small" id="ed-back">Done</button><button class="small" id="undo">Undo</button><button class="small" id="redo">Redo</button><button class="small" id="ed-settings">Settings</button><button class="small go" id="test">Test</button>
-    <i></i><p id="verdict" role="status"></p>
+    <button class="small" id="ed-back">Done</button><button class="small" id="undo">Undo</button><button class="small" id="redo">Redo</button><button class="small" id="ed-settings">Settings</button><button class="small go" id="test">Play</button><button class="small" id="test-here">Play from here</button>
+    <p id="verdict" role="status"></p>
   </div>
   <div id="settings" class="card" hidden>
     <label>Name <input type="text" id="set-name" maxlength="24"></label>
-    <label>Song <select id="set-song"><option value="0">Sunny rooftops</option><option value="1">Fish harbour</option><option value="2">Moonlit alley</option></select></label>
-    <label>Scenery <select id="set-scene"><option value="0">Sunny rooftops</option><option value="1">Fish harbour</option><option value="2">Moonlit alley</option></select></label>
+    <label>Song <select id="set-song"></select></label>
+    <label>Scenery <select id="set-scene"></select></label>
     <label><span>Speed: <span id="bpm-now"></span> beats a minute</span><input type="range" id="set-bpm" min="90" max="170"></label>
+    <p>The dots under the ground mark the beat of the music. A jump covers almost one beat, or four squares.</p>
+    <p>The bottom half is solid ground. Erase squares to dig, and draw boxes to fill them back in. Pit digs all the way down. Use Move or two fingers to see higher or deeper.</p>
     <textarea id="code-out" rows="3" readonly hidden aria-label="Level code to copy"></textarea>
     <p id="copy-note" role="status"></p>
     <div class="row"><button class="small" id="listen">Hear song</button><button class="small" id="copy">Copy level code</button><button class="small go" id="set-done">Close</button></div>
   </div>
   <div id="dock">
-    <input type="range" id="scroll" min="0" step="0.05" aria-label="Move along the level">
-    <div id="pieces" role="group" aria-label="Pieces: choose one, then tap a beat"></div>
+    <input type="range" id="scroll" min="-1" step="0.1" aria-label="Move along the level">
+    <div id="pieces" role="group" aria-label="Pieces: choose one, then draw on the grid"></div>
   </div>
 </div>
 
